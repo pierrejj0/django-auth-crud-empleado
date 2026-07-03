@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<main class="container">
+    <div class="row">
+        <div class="col-md-4 offset-md-4">
+
+            <h1 class="text-center">{{task.title}}</h1>
+
+            <form method="POST" class="card card-body">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label for="title">Title:</label>
+                    {{form.title}}
+                </div>
+
+                <div class="mb-3">
+                    <label for="description">Description:</label>
+                    {{form.description}}
+                </div>
+
+                <div class="mb-3 form-check">
+                    {{form.important}}
+                    <label class="form-check-label" for="important">Important:</label>
+                </div>
+
+                <button class="btn btn-primary w-100">Update</button>
+            </form>
+
+            <form action="{% url 'complete_task' task.id %}" method="POST" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-secondary mt-2">Complete</button>
+            </form>
+
+            <form action="{% url 'delete_task' task.id %}" method="POST" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-danger mt-2">delete</button>
+            </form>
+
+        </div>
+    </div>
+</main>
+
+{% endblock %}
